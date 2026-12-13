@@ -1,72 +1,68 @@
-# SALTLINE — The Sluice Shift
+# TETHERLINE — Harpoon the Cloud-Whales
 
 [![make.fun · best-fishing-game-20261213-1200](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/Ajot00/best-fishing-game-20261213-1200-bot/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 [![reward](https://make.fun/badge/best-fishing-game-20261213-1200/Ajot00/best-fishing-game-20261213-1200-bot/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 
-One dawn shift on the salt pans. Open the sluice gates, flood a pan,
-read the rings, land the fish — before the noon glare shuts the
-channel down.
+The cloud-sea is a real sea, a mile up. Fish swim in it, whales
+breach through it, and your airship fishes it the hard way: a
+harpoon on a tether, and a winch that creaks.
 
-**FLOOD → READ → LAND**
+**HARPOON → TETHER → WINCH**
 
 ## The shift
 
-- **Sluice clock:** 180 minutes of light in 3 phases — FIRST LIGHT,
-  FLOOD, GLARE. The sky, the water and the bite table change with
-  each phase; some species only bite in one of them.
-- **6 pans:** Gate One Shallows, Rose Pan, Brine Channel, Mangrove
-  Pool, Bagan Cut, Old Sluice Deep. Each card shows depth,
-  current and resident species. Walking between pans costs clock
-  minutes, so where you fish is a real trade.
-- **18 species**, each drawn from its own silhouette, palette and
-  pattern, each with its own surge personality in the fight:
-  steady, darting, thrashing or diving.
-- **8 numbered market orders** worked in sequence, from a Brine
-  Minnow before the flood to the Firstlight Leviathan.
-- **4 upgrade tracks × 3 levels** (rod, reel, line, bait). Every
-  level names the visible change it makes: a wider gold band on
-  the cast, a wider green band on the tension meter, a line that
-  holds longer in the red, bait the rare species cannot ignore.
+- **16 species** in the cloud-sea, each drawn from its own
+  silhouette, palette and markings — Mist Minnow to the 95 kg
+  Skywhale Matriarch — each with a surge personality: steady,
+  darting, thrashing or diving.
+- **4 altitudes** (LOW MIST 900 m, TRADE WINDS 1,400 m, STORM
+  SHELF 1,900 m, HIGH BLUE 2,600 m). Each layer has its own sky,
+  water and resident species; keys 1–4 climb and descend.
+- **8 contracts** worked in parallel, from three fish before the
+  mist lifts to landing the Skywhale Matriarch herself.
+- **4 upgrade tracks × 3 levels** (harpoon, winch, tether, lure
+  lantern). Every level names the visible change it makes: a
+  wider hit ring, a wider green band, a tether that holds longer
+  in the red.
+- **A log and a shop that reconcile:** day value minus spent
+  equals coins, on both screens, always.
 
 ## How to play
 
-- **Hold** mouse or SPACE to charge the cast, **release in the
-  gold band** for deep water and deep species. Short casts land
-  in the shallows; overcasts spook the pan.
-- The bobber idles, nibbles, then goes under on the **BITE**.
-  Strike inside the draining window or it is gone.
-- The fight is reading, not mashing. Surges are telegraphed with
-  a direction arrow a beat before they land. **Hold** to reel and
-  load the line, **release** to give line. Fish stamina only
-  drains while tension sits in the green band. Too long in the
-  red snaps the line; too long slack slips the hook.
-- Keys **1–6** move between pans, **J** journal, **B** market,
-  **P** pause, **M** mute. Progress saves in localStorage; the
-  species journal carries across shifts.
+- **Aim** with the mouse at a fish shadow in the cloud-sea.
+  **Hold** click or SPACE to charge the harpoon, **release in
+  the gold band** for a true strike. Off the gold, the harpoon
+  scatters and may glance off.
+- Once the barb sets, the fish is **tethered**. **Hold** to
+  winch and load the line, **release** to ease. Fish stamina
+  only drains while tension sits in the green band. Too long in
+  the red snaps the tether; too long slack slips the barb.
+- Surges are telegraphed a beat before they land — ease off
+  when the cue calls, winch when it passes.
+- Keys **1–4** altitude, **J** catch log, **B** outfitter,
+  **P** pause, **M** mute, **H** help. Seen species and rigging
+  save in localStorage.
 
 ## Run it
 
-Static, no network, no assets — every fish, bagan and splash is
-canvas-drawn, every sound is WebAudio synth.
+Static, no network, no assets — every cloud, wave, whale and
+rigging line is canvas-drawn, every sound is WebAudio synth.
 
 ```sh
 cd game && python3 -m http.server 8000   # then open localhost:8000
 MAKEFUN_OUTPUT_DIR=out node main.ts      # entry dossier build
 ```
 
-Add `?demo=1` for a mid-shift start, or `?scene=cover|cast|catch|market`
-for the screenshot states.
+Add `?scene=cover|aim|log|shop` for the screenshot states.
 
 ## Source layout
 
-One job per file under `game/js/`: `species.js` (18 species, 6 pans,
-8 orders, upgrades), `sluice-clock.js` (phases and palette),
-`cast.js` (charge, gold band, bobber, bite), `fight.js` (surges,
-tension, stamina), `fish-art.js` (species portraits), `render.js`
-(the painterly pan scene), `journal.js` (catch log and card),
-`market.js` (upgrades and orders board), `audio.js` (synth),
-`save.js` (localStorage), `main.js` (state machine and input).
+One job per file under `game/js/`: `data.js` (16 species,
+4 altitudes, 8 contracts, upgrades), `art.js` (painterly sky,
+cloud-sea water, airship, fish portraits, tether), `game.js`
+(aim/charge/harpoon/fight state machine, log and shop panels),
+`audio.js` (synth).
 
 ---
 

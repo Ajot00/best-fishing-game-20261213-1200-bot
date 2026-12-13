@@ -3,90 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SALTLINE — The Sluice Shift</title>
-<meta name="description" content="One dawn shift on the salt pans. Flood a pan, read the rings, land the fish. 18 species, 6 pans, 8 orders.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%231f7a7d%27/%3E%3Cpath d=%27M6 16 Q16 8 26 16 Q16 24 6 16Z%27 fill=%27%23e86a7e%27/%3E%3C/svg%3E">
+<title>TETHERLINE — Harpoon the Cloud-Whales</title>
+<meta name="description" content="Harpoon cloud-whales from an airship deck over the cloud-sea. 16 species, 4 altitudes, 8 contracts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='10' fill='%23e87a52'/%3E%3Cpath d='M4 24 Q16 17 28 24 L25 29 L7 29Z' fill='%231f7fa8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="stage">
   <canvas id="scene" width="1280" height="720"></canvas>
 
-  <!-- Top HUD: phase clock, day counters, active order. Edge only. -->
   <header id="hud">
-    <div class="hud-brand">SALTLINE</div>
-    <div class="hud-cell" id="hud-phase">FIRST LIGHT · 60 MIN LEFT</div>
+    <div class="hud-brand">TETHERLINE</div>
+    <div class="hud-cell" id="hud-alt">TRADE WINDS · 1,400 m</div>
     <div class="hud-cell">CATCHES <b id="hud-catches">0</b></div>
     <div class="hud-cell">COINS <b id="hud-coins">0</b></div>
     <div class="hud-cell">BEST <b id="hud-best">0.0 kg</b></div>
-    <div class="hud-cell hud-order" id="hud-order">ORDER 1</div>
+    <div class="hud-cell">SEEN <b id="hud-seen">0/16</b></div>
     <div class="hud-btns">
-      <button id="btn-journal" title="Journal (J)">JOURNAL</button>
-      <button id="btn-market" title="Market (B)">MARKET</button>
-      <button id="btn-mute" title="Sound on/off">SOUND</button>
+      <button id="btn-log" title="Catch log (J)">LOG</button>
+      <button id="btn-shop" title="Outfitter shop (B)">SHOP</button>
+      <button id="btn-mute" title="Sound on/off (M)">SOUND</button>
     </div>
   </header>
 
-  <!-- The verb plate: the whole game in three words. -->
-  <div id="verb-plate"><b id="verb-flood">FLOOD</b> <span>→</span> <b id="verb-read">READ</b> <span>→</span> <b id="verb-land">LAND</b></div>
-
-  <!-- Context prompt, bottom-left above the verb plate. -->
+  <div id="verb-plate"><b>HARPOON</b> <span>→</span> <b>TETHER</b> <span>→</span> <b>WINCH</b></div>
   <div id="prompt"></div>
   <div id="toast"></div>
-
-  <!-- Fight readouts: species chip, stamina, surge cue. -->
   <div id="fish-chip"></div>
   <div id="cue-chip"></div>
 
-  <!-- Cast charge meter with the gold band. -->
   <div id="charge-wrap" class="hidden">
-    <div id="charge-label">CAST CHARGE · release in the gold</div>
-    <div id="charge-bar">
-      <div id="charge-gold"></div>
-      <div id="charge-fill"></div>
-      <div id="charge-needle"></div>
-    </div>
-    <div id="charge-read"><span id="charge-power">0</span> · <span id="charge-metres">4 m</span> · <span id="charge-band">SHALLOW</span></div>
+    <div id="charge-label">HARPOON POWER · RELEASE IN THE GOLD</div>
+    <div id="charge-bar"><div id="charge-gold"></div><div id="charge-fill"></div></div>
   </div>
 
-  <!-- Tension meter: hatched red ends, green band, number written out. -->
   <div id="tension-wrap" class="hidden">
-    <div id="tension-label">LINE TENSION <b id="tension-num">52</b> · <span id="tension-state">IN THE GREEN</span></div>
+    <div id="tension-label">TETHER TENSION · HOLD TO WINCH, RELEASE TO EASE</div>
     <div id="tension-bar">
-      <div id="tension-green"></div>
+      <div class="tz tz-slack"></div><div class="tz tz-green"></div>
+      <div class="tz tz-amber"></div><div class="tz tz-red"></div>
       <div id="tension-needle"></div>
     </div>
-    <div id="tension-decision"></div>
-    <div id="tension-scale"><span>SLACK · hook slips</span><span>GREEN · stamina drains</span><span>RED · line snaps</span></div>
+    <div id="stamina-row"><span>FISH STAMINA</span><div id="stamina-bar"><div id="stamina-fill"></div></div></div>
   </div>
 
-  <!-- Strike window while the bite is on. -->
-  <div id="strike-wrap" class="hidden">
-    <div id="strike-label">STRIKE!</div>
-    <div id="strike-bar"><div id="strike-fill"></div></div>
+  <aside id="panel" class="hidden"></aside>
+
+  <div id="help">
+    <b>HOW TO FISH THE CLOUD-SEA</b>
+    <p>Aim with the mouse at a fish shadow. <b>Hold</b> click or SPACE to charge the harpoon, <b>release in the gold</b> to strike true.</p>
+    <p>Once tethered: <b>hold</b> to winch, <b>release</b> to ease. Stamina only drains in the <span class="grn">green band</span>. Red snaps the tether, slack slips the barb. Surges are telegraphed — ease before they land.</p>
+    <p>Keys <b>1–4</b> change altitude · <b>J</b> log · <b>B</b> shop · <b>P</b> pause · <b>M</b> mute · <b>H</b> help</p>
+    <button id="btn-start">START THE SHIFT</button>
   </div>
-
-  <!-- Pan cards: where to fish, what lives there, what the walk costs. -->
-  <aside id="pan-panel" class="hidden">
-    <div class="panel-head">
-      <h2>THE SIX PANS</h2>
-      <div class="panel-sub">Keys 1–6 or click · deeper pan, rarer fish, longer walk</div>
-    </div>
-    <div id="pan-cards"></div>
-  </aside>
-
-  <!-- Journal, market, catch card overlays. -->
-  <section id="journal-panel" class="panel hidden"></section>
-  <section id="market-panel" class="panel hidden"></section>
-  <section id="catch-card" class="hidden"></section>
-
-  <!-- Title / help / shift-end overlay. -->
-  <section id="overlay" class="hidden"></section>
-
-  <footer id="controls-bar">
-    HOLD mouse / SPACE cast · release in the gold · strike on the BITE · hold to reel, release on the surge · 1–6 pans · J journal · B market · P pause
-  </footer>
 </div>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/game.js"></script>
 </body>
 </html>
