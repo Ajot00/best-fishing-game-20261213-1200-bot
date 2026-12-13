@@ -420,34 +420,50 @@ html, body {
   box-shadow: inset 0 3px 6px rgba(38, 52, 58, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
 }
 
-/* Frame polish: breathing room, no clipped icons, fish stays clear. */
-#prompt{max-width:300px;padding:10px 14px;font-size:15.5px}
-#fish-chip{width:348px;padding:9px 13px}
-#cue-chip{left:360px;bottom:226px;padding:8px 16px;font-size:20px}
-#charge-wrap,#tension-wrap{width:472px;padding:10px 18px 11px}
-#tension-scale{font-size:11.5px}
-#pan-panel{width:318px;padding:14px 14px 8px}
-.panel-sub{line-height:1.35}
-.pan-card{padding:8px 11px 7px;margin-bottom:8px;overflow:hidden}
+/* Final merge: framefix lega panels on coastal scene (19:25 WIB) */
+#fish-chip{top:66px;right:14px;left:auto;width:338px;min-width:0;padding:9px 15px 11px}
+#fish-chip .fc-name{font-size:18px}
+#cue-chip{top:118px;bottom:auto;left:50%;padding:8px 22px;font-size:21px}
+#tension-wrap,#charge-wrap{width:486px;left:45%;padding:10px 19px 11px}
+#verb-plate{padding:8px 16px;font-size:20px}
+#prompt{max-width:306px;font-size:16px;padding:9px 15px}
+#pan-panel{width:322px;padding:12px 14px 9px}
 .pan-meta{gap:7px;font-size:12.5px}
-.pan-fish{gap:3px;flex:0 0 auto}
-.pan-fish svg{width:30px;height:19px}
-#journal-panel{width:786px;padding:18px 22px}
-.journal-grid{gap:9px}
-.journal-cell{padding:7px 5px 8px}
-.journal-name{min-height:30px}
-#catch-card{padding:18px 24px 20px}
-.catch-kicker{margin-bottom:2px}
-#catch-card canvas{height:138px}
-.catch-stamp{top:118px;right:22px}
-#market-panel{width:1140px;padding:20px 26px}
-.market-cols{gap:38px}
-#controls-bar{font-size:13px;letter-spacing:.2px}
+.pan-fish{gap:3px}.pan-fish svg{width:22px;height:14px}
+#journal-panel{width:778px;padding:18px 22px}
+.journal-grid{gap:9px}.journal-cell canvas{width:98px;height:49px}
+#catch-card{width:374px;left:22px;padding:16px 22px 18px}
+#market-panel{width:1142px;padding:18px 24px}
+.market-cols{gap:30px}
 
-.pan-fish svg{width:28px;height:18px}
-.catch-kicker{padding-bottom:7px}
-#catch-card canvas{height:132px}
-.catch-stamp{top:132px}
+.fc-payoff{font-size:12.5px;letter-spacing:0}
+.pan-fish svg{width:18px;height:12px}
 
-#pan-panel{width:332px}
-.pan-meta{gap:6px}
+/* Audit fix 19:27 WIB: no clipped icons, no text under art */
+#prompt{bottom:126px}
+.pan-card{padding-right:14px}
+.pan-meta{padding-right:2px}
+.pan-fish{margin-left:6px;padding-right:1px}
+.pan-fish svg{width:16px;height:11px;flex:0 0 auto}
+.catch-kicker{position:relative;z-index:2;margin-bottom:2px}
+#catch-card canvas{height:138px;margin-top:-4px}
+.catch-stamp{top:112px}
+.upgrade-next{line-height:1.35}
+
+/* Bos 19:32: shift marked panels off fish/line */
+#cue-chip{top:104px;left:41%}
+#tension-wrap{left:40.5%;width:468px;bottom:42px}
+#tension-wrap{left:43.5%;width:452px}
+
+/* Bos koreksi 19:32: SURGE ke tanda kuning kiri bawah, tension agak tengah */
+#cue-chip{top:292px;left:35%}
+
+/* Bos 19:33: SURGE RELEASE turun dikit */
+#cue-chip{top:320px}
+#tension-wrap{left:50%;width:452px;bottom:42px}
+
+/* Bos 19:33: cast charge geser ke tengah dikit */
+#charge-wrap{left:48%}
+
+/* Bos 19:35: SURGE RELEASE geser ke bawah lagi */
+#cue-chip{top:350px}

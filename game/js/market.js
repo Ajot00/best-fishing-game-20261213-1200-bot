@@ -56,15 +56,15 @@ export function renderMarket(el, shift, onBuy) {
       <div class="market-left">
         <div class="panel-head">
           <h2>SLUICE MARKET</h2>
-          <div class="panel-sub">Gear for a better cast · <b>${shift.coins} coins</b> in hand</div>
+          <div class="panel-sub">Gear that changes the cast · <b>${shift.coins} coins</b> in hand</div>
         </div>
         ${tracks}
-        <div class="market-decision">${shift.coins} coins: one big upgrade, or two small ones.</div>
+        <div class="market-decision">${shift.coins} in hand — one big buy or two small ones. The flood will not wait.</div>
       </div>
       <div class="market-right">
         <div class="panel-head">
           <h2>ORDERS BOARD</h2>
-          <div class="panel-sub">Finish in order · bonus paid at once</div>
+          <div class="panel-sub">Worked in order · bonus on completion</div>
         </div>
         ${orders}
       </div>

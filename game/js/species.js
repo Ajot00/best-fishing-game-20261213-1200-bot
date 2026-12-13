@@ -108,7 +108,7 @@ export const SPECIES = [
   { id: 'old-gate-brute', name: 'Old Gate Brute', rarity: 4, kg: [3.2, 7.5], cm: [58, 92],
     priceKg: 30, fight: 'diving', depth: 0.48, tail: 'round', pattern: 'bands',
     colors: ['#7a4e3d', '#e8d0b8', '#4e2f22'], spots: [5, 2], phases: ['first-light', 'flood', 'glare'],
-    depthBand: [70, 100], note: 'Lives under the oldest gate. It has snapped better lines.' },
+    depthBand: [70, 100], note: 'Lives under the oldest gate. Has snapped better line.' },
   { id: 'sluice-king', name: 'Sluice King', rarity: 5, kg: [4.5, 9.0], cm: [70, 110],
     priceKg: 55, fight: 'thrashing', depth: 0.42, tail: 'fork', pattern: 'saddle',
     colors: ['#1f6b70', '#f4d98a', '#e8a33d'], spots: [5, 4], phases: ['flood'],
@@ -175,7 +175,7 @@ export const UPGRADES = [
   ] },
   { id: 'bait', name: 'Bait', icon: 'bait', levels: [
     { name: 'Salt Fly', cost: 0, effect: 'Standard bite table' },
-    { name: 'Brine Shrimp', cost: 120, effect: 'Rare fish bite 2x as often' },
+    { name: 'Brine Shrimp', cost: 120, effect: 'Rare bites twice as often' },
     { name: 'Pearl Grub', cost: 280, effect: 'Rare species bite three times as often' },
   ] },
 ];

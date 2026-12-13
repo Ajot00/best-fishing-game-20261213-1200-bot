@@ -139,7 +139,7 @@ function renderPans() {
     const residents = SPECIES
       .filter((s) => s.spots.includes(i) && s.phases.includes(phaseId))
       .sort((a, b) => b.rarity - a.rarity)
-      .slice(0, 2);
+      .slice(0, 3);
     const fish = residents.map((s) =>
       `<span title="${s.name}">${fishSilhouetteSvg(s, s.colors[0])}</span>`).join('');
     return `<button class="pan-card ${current ? 'current' : ''}" data-pan="${i}">
@@ -332,7 +332,7 @@ function updateChargeMeter() {
   $('charge-metres').textContent = `${cast.metres()} m`;
   const band = $('charge-band');
   const inGold = cast.power >= lo && cast.power <= hi;
-  band.textContent = inGold ? 'GOLD · DEEP SPECIES' : cast.power < lo ? 'SHALLOW' : 'OVERCAST';
+  band.textContent = inGold ? 'GOLD — DEEP SPECIES' : cast.power < lo ? 'SHALLOW' : 'OVERCAST';
   band.className = inGold ? 'gold' : '';
 }
 
@@ -355,7 +355,7 @@ function updateFightHud() {
     (!order.check.minKg || hooked.kg >= order.check.minKg);
   const completes = counts && shift.orderProgress + 1 >= (order.check.count || 1);
   const payoff = completes
-    ? `LAND IT +${hooked.price} · ORDER ${order.n} DONE +${order.bonus} → ${shift.coins + hooked.price + order.bonus} COINS`
+    ? `LAND IT +${hooked.price} · ORDER ${order.n} DONE +${order.bonus} = ${shift.coins + hooked.price + order.bonus}`
     : counts
       ? `LAND IT +${hooked.price} · ORDER ${order.n} ${shift.orderProgress + 1}/${order.check.count}`
       : `LAND IT +${hooked.price} COINS`;
@@ -366,12 +366,12 @@ function updateFightHud() {
     <div class="fc-stamina-label">STAMINA ${fight.staminaPct()}% · drains in the green</div>
     <div class="fc-payoff">${payoff}</div>`;
   $('tension-decision').textContent = fight.surge?.phase === 'warn'
-    ? 'RELEASE on the surge · HOLD and the line snaps'
+    ? 'RELEASE → surge spends itself · HOLD → RED, 1.1 s to snap'
     : fight.inGreen
-      ? 'HOLD in green to drain stamina'
+      ? 'HOLD → stamina drains fast · RELEASE → tension falls, fish holds its ground'
       : fight.inRed
-        ? 'RELEASE now · red snaps the line'
-        : 'REEL back to green · slack slips the hook';
+        ? 'RELEASE → tension falls · HOLD → line snaps'
+        : 'REEL → back into the green · SLACK → hook slips';
   const cue = $('cue-chip');
   const cueText = fight.cue();
   const surgeDir = fight.surge?.phase === 'warn'
@@ -383,7 +383,7 @@ function updateFightHud() {
 
 function fightFishPos() {
   const d = fight ? fight.distance : 0.72;
-  return { x: 520 + d * 430, y: 436 - Math.sin(time * 2.1) * 6 };
+  return { x: 505 + d * 425, y: 432 - Math.sin(time * 2.1) * 6 };
 }
 
 // ---------- Shift end / title ----------
@@ -481,7 +481,7 @@ function setupScene(name) {
     panel = 'pans';
     $('pan-panel').classList.remove('hidden');
     renderPans();
-    prompt('Rose Pan · Release in gold for deep species.');
+    prompt('Rose Pan · Release in the gold — deep water, deep species.');
   } else if (name === 'catch') {
     state = 'card';
     const brute = shift.catches[6];

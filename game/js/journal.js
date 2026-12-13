@@ -27,7 +27,7 @@ export function renderJournal(el, shift, journal) {
   el.innerHTML = `
     <div class="panel-head">
       <h2>SHIFT JOURNAL</h2>
-      <div class="panel-sub">${caughtCount} of 18 species found</div>
+      <div class="panel-sub">${caughtCount} of 18 species in the book</div>
     </div>
     <div class="journal-grid">${cells}</div>
     <div class="journal-foot">
