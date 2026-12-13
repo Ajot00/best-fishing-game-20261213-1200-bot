@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SALTLINE — The Sluice Shift</title>
+<meta name="description" content="One dawn shift on the salt pans. Flood a pan, read the rings, land the fish. 18 species, 6 pans, 8 orders.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%231f7a7d%27/%3E%3Cpath d=%27M6 16 Q16 8 26 16 Q16 24 6 16Z%27 fill=%27%23e86a7e%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <!-- Top HUD: phase clock, day counters, active order. Edge only. -->
+  <header id="hud">
+    <div class="hud-brand">SALTLINE</div>
+    <div class="hud-cell" id="hud-phase">FIRST LIGHT · 60 MIN LEFT</div>
+    <div class="hud-cell">CATCHES <b id="hud-catches">0</b></div>
+    <div class="hud-cell">COINS <b id="hud-coins">0</b></div>
+    <div class="hud-cell">BEST <b id="hud-best">0.0 kg</b></div>
+    <div class="hud-cell hud-order" id="hud-order">ORDER 1</div>
+    <div class="hud-btns">
+      <button id="btn-journal" title="Journal (J)">JOURNAL</button>
+      <button id="btn-market" title="Market (B)">MARKET</button>
+      <button id="btn-mute" title="Sound on/off">SOUND</button>
+    </div>
+  </header>
+
+  <!-- The verb plate: the whole game in three words. -->
+  <div id="verb-plate"><b id="verb-flood">FLOOD</b> <span>→</span> <b id="verb-read">READ</b> <span>→</span> <b id="verb-land">LAND</b></div>
+
+  <!-- Context prompt, bottom-left above the verb plate. -->
+  <div id="prompt"></div>
+  <div id="toast"></div>
+
+  <!-- Fight readouts: species chip, stamina, surge cue. -->
+  <div id="fish-chip"></div>
+  <div id="cue-chip"></div>
+
+  <!-- Cast charge meter with the gold band. -->
+  <div id="charge-wrap" class="hidden">
+    <div id="charge-label">CAST CHARGE · release in the gold</div>
+    <div id="charge-bar">
+      <div id="charge-gold"></div>
+      <div id="charge-fill"></div>
+      <div id="charge-needle"></div>
+    </div>
+    <div id="charge-read"><span id="charge-power">0</span> · <span id="charge-metres">4 m</span> · <span id="charge-band">SHALLOW</span></div>
+  </div>
+
+  <!-- Tension meter: hatched red ends, green band, number written out. -->
+  <div id="tension-wrap" class="hidden">
+    <div id="tension-label">LINE TENSION <b id="tension-num">52</b> · <span id="tension-state">IN THE GREEN</span></div>
+    <div id="tension-bar">
+      <div id="tension-green"></div>
+      <div id="tension-needle"></div>
+    </div>
+    <div id="tension-decision"></div>
+    <div id="tension-scale"><span>SLACK · hook slips</span><span>GREEN · stamina drains</span><span>RED · line snaps</span></div>
+  </div>
+
+  <!-- Strike window while the bite is on. -->
+  <div id="strike-wrap" class="hidden">
+    <div id="strike-label">STRIKE!</div>
+    <div id="strike-bar"><div id="strike-fill"></div></div>
+  </div>
+
+  <!-- Pan cards: where to fish, what lives there, what the walk costs. -->
+  <aside id="pan-panel" class="hidden">
+    <div class="panel-head">
+      <h2>THE SIX PANS</h2>
+      <div class="panel-sub">Press 1–6 or click · deeper water, rarer fish</div>
+    </div>
+    <div id="pan-cards"></div>
+  </aside>
+
+  <!-- Journal, market, catch card overlays. -->
+  <section id="journal-panel" class="panel hidden"></section>
+  <section id="market-panel" class="panel hidden"></section>
+  <section id="catch-card" class="hidden"></section>
+
+  <!-- Title / help / shift-end overlay. -->
+  <section id="overlay" class="hidden"></section>
+
+  <footer id="controls-bar">
+    Hold to cast · release in gold · strike on BITE · release on surge · 1–6 pans · J journal · B market
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
