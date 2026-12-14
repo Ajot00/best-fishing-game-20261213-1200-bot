@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PICKLELINE — CAST the line, CURE the catch, SERVE the counter</title>
-<meta name="description" content="Fishing with a cure counter: 36 species, 6 waters, 12 cures, 24 orders.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231f7fa8'/%3E%3Cpath d='M6 16 Q16 7 26 16 Q16 25 6 16Z' fill='%23ffd97a'/%3E%3C/svg%3E">
+<title>ROOTLINE — THREAD the roots, READ the run, LAND the king</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="stage">
-  <canvas id="scene" width="1280" height="720"></canvas>
-  <div id="prompt"></div>
-  <div id="help">Click / SPACE cast &amp; hook · HOLD reel · 1–6 waters · T tide · J journal · B counter · S serve · ESC cover</div>
-</div>
+<main>
+  <canvas id="game" width="1280" height="720" aria-label="ROOTLINE mangrove fishing game"></canvas>
+  <p class="hint">Hold SPACE / mouse to charge the cast, release in the gold to thread the root gap.
+  Strike on the <b>!</b>, hold in the SAFE tension band, release on SURGE, steer with ←/→ so the line
+  never wraps the roots. Keys 1–6 channel · T tide · J journal · B outfitter · M sound.</p>
+</main>
+<script>if (new URLSearchParams(location.search).get('scene')) document.body.classList.add('shot');</script>
 <script src="js/data.js"></script>
-<script src="js/audio.js"></script>
+<script src="js/fish-art.js"></script>
 <script src="js/art.js"></script>
 <script src="js/fight.js"></script>
-<script src="js/scenes.js"></script>
-<script src="js/game.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/save.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

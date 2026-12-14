@@ -1,47 +1,75 @@
-// PICKLELINE fight — reading, not mashing.
-// The fish surges in a telegraphed pattern (SPOTS[water].surge
-// is its home pattern; heavier fish mix in harder ones).
-// Tension in the SAFE band while holding drains stamina;
-// HOT/SNAP climbs fast, SLACK too long slips the hook.
-const FIGHT = { stamina: 100, surge: "SURGE", surgeUntil: 0, slackSince: 0 };
-const SAFE_LO = 0.25, SAFE_HI = 0.62; // ROD Lv2 widens SAFE by 18%
-
-function startFight(now) {
-  FIGHT.stamina = 100;
-  FIGHT.surge = SPOTS[state.water].surge;
-  FIGHT.surgeUntil = now + 1600;
-  FIGHT.slackSince = 0;
+// Fight engine: reading the run, tension bands, root-wrap risk.
+// Hold loads the line and drains stamina in SAFE; release unloads.
+// A run toward the roots raises wrap count unless the angler steers away.
+'use strict';
+class Fight {
+  constructor(species, gear) {
+    this.species = species;
+    this.pattern = species.pattern;
+    this.tension = 42;
+    this.stamina = 100;
+    this.wraps = 0;
+    this.wrapMax = gear && gear.line ? gear.line : 3;
+    this.phase = 0;
+    this.state = 'fighting'; // fighting | landed | snapped | slipped | wrapped
+    this.slackTime = 0;
+    this.redTime = 0;
+    this.steer = 0; // -1 left, 0 centre, 1 right
+    this.fishX = 0.68;
+    this.fishY = 0.62;
+    this.runDir = PATTERNS[this.pattern].dir || -1;
+  }
+  band() {
+    if (this.tension < 25) return 'SLACK';
+    if (this.tension <= 78) return 'SAFE';
+    if (this.tension <= 92) return 'HOT';
+    return 'SNAP';
+  }
+  cue() { return PATTERNS[this.pattern].cue; }
+  // holding: bool, dt seconds, rng for pattern rotation in live play.
+  step(holding, dt, rng) {
+    if (this.state !== 'fighting') return this.state;
+    this.phase += dt;
+    const load = PATTERNS[this.pattern].load;
+    if (holding) this.tension += (26 + load * 0.55) * dt;
+    else this.tension -= 22 * dt; // easing off unloads, it does not instantly slack
+    this.tension = Math.max(0, Math.min(112, this.tension));
+    const band = this.band();
+    if (band === 'SAFE' && holding) this.stamina -= 16 * dt;
+    if (band === 'HOT' && holding) this.stamina -= 6 * dt;
+    if (band === 'SLACK') this.slackTime += dt; else this.slackTime = 0;
+    if (band === 'SNAP') this.redTime += dt; else this.redTime = 0;
+    // Fish runs: toward roots (right) on SURGE/DIVE, away when eased.
+    const runSpeed = this.pattern === 'SURGE' ? 0.11 : this.pattern === 'DIVE' ? 0.08 : 0.045;
+    this.fishX += this.runDir * runSpeed * dt * (holding ? 0.45 : 1);
+    this.fishX = Math.max(0.42, Math.min(0.88, this.fishX));
+    // Wrap: fish deep in roots while line is hot and angler steers into it.
+    if (this.fishX > 0.8 && this.tension > 70 && this.steer >= 0) {
+      this.wrapMeter = (this.wrapMeter || 0) + dt;
+      if (this.wrapMeter > 1.4) { this.wraps += 1; this.wrapMeter = 0; this.fishX = 0.72; }
+    } else this.wrapMeter = Math.max(0, (this.wrapMeter || 0) - dt);
+    if (this.phase > 2.2 && rng) {
+      this.phase = 0;
+      const keys = Object.keys(PATTERNS);
+      this.pattern = keys[Math.floor(rng() * keys.length)];
+      this.runDir = PATTERNS[this.pattern].dir || (rng() < 0.5 ? -1 : 1);
+    }
+    if (this.stamina <= 0) this.state = 'landed';
+    else if (this.redTime > 0.9) this.state = 'snapped';
+    else if (this.slackTime > 3.6) this.state = 'slipped'; // longer than one surge cue
+    else if (this.wraps >= this.wrapMax) this.state = 'wrapped';
+    return this.state;
+  }
+  payout(order) {
+    if (this.state !== 'landed') return 0;
+    return this.species.coins + (order && !order.done ? order.pay : 0);
+  }
 }
-function nextSurge(now) {
-  const home = SPOTS[state.water].surge;
-  const pool = state.fish.kg > 10 ? [home, "SURGE", "DIVE", "THRASH"]
-             : state.fish.kg > 4  ? [home, "THRASH", "DART", "STEADY"]
-             : [home, "STEADY", "DART"];
-  FIGHT.surge = pool[Math.floor(Math.random() * pool.length)];
-  FIGHT.surgeUntil = now + 1300 + Math.random() * 700;
-  blip(FIGHT.surge === "SURGE" ? 660 : 520, 0.07);
+function seededRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
 }
-// Returns "landed" | "snapped" | "slipped" | null.
-function tickFight(now) {
-  if (now > FIGHT.surgeUntil) nextSurge(now);
-  const rate = SURGES[FIGHT.surge].rate;
-  // Holding against a SURGE/DIVE is the mashing trap: tension
-  // climbs at rate x; releasing lets it fall even mid-surge.
-  state.tension += state.holding ? 0.0085 * rate : -0.009;
-  state.tension += Math.sin(now / 280) * 0.0016;
-  state.tension = Math.max(0, Math.min(1.02, state.tension));
-  const inSafe = state.tension >= SAFE_LO && state.tension <= SAFE_HI;
-  if (state.holding && inSafe) FIGHT.stamina -= 0.55; // REEL Lv2: +30% drain
-  else if (state.holding && state.tension > SAFE_HI) FIGHT.stamina -= 0.18;
-  if (state.tension < 0.10) {
-    if (!FIGHT.slackSince) FIGHT.slackSince = now;
-    else if (now - FIGHT.slackSince > 1600) return "slipped";
-  } else FIGHT.slackSince = 0;
-  if (state.tension >= 1) return "snapped";
-  if (FIGHT.stamina <= 0) return "landed";
-  return null;
-}
-function fightCue() {
-  const s = SURGES[FIGHT.surge];
-  return `${state.fish.name} — ${s.cue}: ${s.answer} · stamina ${Math.max(0, Math.round(FIGHT.stamina))}%`;
-}
+if (typeof module !== 'undefined') module.exports = { Fight, seededRng };

@@ -1,4 +1,4 @@
-// PICKLELINE is a static browser game with four screenshots.
+// ROOTLINE is a static browser game with four screenshots.
 // Stage the playable files, then write the dossier for scoring.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,4 +27,4 @@ writeFileSync(
     game_path_max_bytes: 1000,
   }),
 );
-console.log('PICKLELINE ready:', join(outputDir, 'dossier.json'));
+console.log('ROOTLINE ready:', join(outputDir, 'dossier.json'));
