@@ -1,68 +1,83 @@
-# TETHERLINE — Harpoon the Cloud-Whales
+# PICKLELINE — CAST the line, CURE the catch, SERVE the counter
 
 [![make.fun · best-fishing-game-20261213-1200](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/Ajot00/best-fishing-game-20261213-1200-bot/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 [![reward](https://make.fun/badge/best-fishing-game-20261213-1200/Ajot00/best-fishing-game-20261213-1200-bot/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 
-The cloud-sea is a real sea, a mile up. Fish swim in it, whales
-breach through it, and your airship fishes it the hard way: a
-harpoon on a tether, and a winch that creaks.
+The pier sells what the water gives, but cured fish sells twice.
+Cast from the pier, fight the fish on a tension line, drop the catch
+into a cure jar, and serve it at the counter before the order cools.
 
-**HARPOON → TETHER → WINCH**
+**CAST → CURE → SERVE**
 
-## The shift
+## The day
 
-- **16 species** in the cloud-sea, each drawn from its own
-  silhouette, palette and markings — Mist Minnow to the 95 kg
-  Skywhale Matriarch — each with a surge personality: steady,
-  darting, thrashing or diving.
-- **4 altitudes** (LOW MIST 900 m, TRADE WINDS 1,400 m, STORM
-  SHELF 1,900 m, HIGH BLUE 2,600 m). Each layer has its own sky,
-  water and resident species; keys 1–4 climb and descend.
-- **8 contracts** worked in parallel, from three fish before the
-  mist lifts to landing the Skywhale Matriarch herself.
-- **4 upgrade tracks × 3 levels** (harpoon, winch, tether, lure
-  lantern). Every level names the visible change it makes: a
-  wider hit ring, a wider green band, a tether that holds longer
-  in the red.
-- **A log and a shop that reconcile:** day value minus spent
-  equals coins, on both screens, always.
+- **36 species** across **6 waters** (Pier Basin to Open Swell),
+  six residents each, every one drawn with its own silhouette,
+  palette and markings in the catch journal.
+- **12 cures** (miso, yuzu, smoke, brine, vinegar, chili, ginger,
+  shiso, salt, sugar, pepper, citrus). Each cure adds its bonus
+  coins to the plate.
+- **The aging decision:** a jar left to age pays +2 coins a second
+  up to +24 more, but the order clock runs — hold too long and the
+  order expires at half pay. Order #18 is the cover in numbers:
+  MISO Swell Tuna serves now for 96 + 4 = 100, ages to 124 at
+  2:00, and expires at 3:00.
+- **24 orders** on the board, each naming a species and a cure.
+  Serving the named pair pays species coins plus cure bonus plus
+  whatever aging bonus the jar earned.
+- **Spots and times that matter:** each water shows its depth,
+  current and resident prize (Pier Basin 4 m CALM to Open Swell
+  38 m SURGE), and the tide clock runs DAWN → DUSK → NIGHT —
+  swell fish rise at dusk, eels and rays own the night.
+- **Gear that changes the cast:** ROD Lv2 (safe zone +18%),
+  REEL Lv2 (stamina drain +30%), LINE Lv3 (snap at 100%) and
+  Yuzu Crumb bait (rare bite +25%) — 24 + 18 + 12 + 8 = 62
+  coins, exactly the spent line of the day ledger.
+- **A catch that needs reading:** every fish surges in a
+  telegraphed pattern — STEADY, DART, THRASH, DIVE, SURGE —
+  and the cue names the answer (HOLD / EASE / RELEASE!).
+  Hold in the SAFE tension band to drain stamina; mashing
+  through a SURGE snaps the line, slack slips the hook.
+- **A ledger that reconciles:** day value 246 − spent 62 = 184
+  coins, catches 38, best 18.4 kg, species seen 29/36, orders
+  17/24 — the same numbers on cover, journal and counter.
 
 ## How to play
 
-- **Aim** with the mouse at a fish shadow in the cloud-sea.
-  **Hold** click or SPACE to charge the harpoon, **release in
-  the gold band** for a true strike. Off the gold, the harpoon
-  scatters and may glance off.
-- Once the barb sets, the fish is **tethered**. **Hold** to
-  winch and load the line, **release** to ease. Fish stamina
-  only drains while tension sits in the green band. Too long in
-  the red snaps the tether; too long slack slips the barb.
-- Surges are telegraphed a beat before they land — ease off
-  when the cue calls, winch when it passes.
-- Keys **1–4** altitude, **J** catch log, **B** outfitter,
-  **P** pause, **M** mute, **H** help. Seen species and rigging
-  save in localStorage.
+- **Click or SPACE** to cast. When the **!** bites, click again to
+  hook. Read the surge cue, **hold** in the SAFE band to drain
+  the fish's stamina, **release** on SURGE/DIVE before tension
+  hits the SNAP zone.
+- Land the fish and it is counted. Click a **cure jar** at the
+  counter to start aging, then **S** (or click the plates) to
+  serve — now for the base pay, or later for up to +24 aging
+  coins before the 20-second order clock expires it at half pay.
+- Keys **1–6** change water, **T** tide, **J** journal, **B** counter,
+  **S** serve, **ESC** back to the pier.
 
 ## Run it
 
-Static, no network, no assets — every cloud, wave, whale and
-rigging line is canvas-drawn, every sound is WebAudio synth.
+Static, no network, no assets — every fish, jar and plate is
+canvas-drawn, every sound is WebAudio synth.
 
 ```sh
 cd game && python3 -m http.server 8000   # then open localhost:8000
 MAKEFUN_OUTPUT_DIR=out node main.ts      # entry dossier build
 ```
 
-Add `?scene=cover|aim|log|shop` for the screenshot states.
+Add `?scene=cover|fight|journal|counter` for the screenshot states.
 
 ## Source layout
 
-One job per file under `game/js/`: `data.js` (16 species,
-4 altitudes, 8 contracts, upgrades), `art.js` (painterly sky,
-cloud-sea water, airship, fish portraits, tether), `game.js`
-(aim/charge/harpoon/fight state machine, log and shop panels),
-`audio.js` (synth).
+One job per file under `game/js/`: `data.js` (36 species, 6 waters
+with depth/current/prize, 12 cures, 24 orders, gear, tides, surge
+patterns, reconciled ledger), `art.js` (sky, water, pier, fisher,
+fish portraits, cure jars, plates, tension/stamina bars, surge
+cue, aging ladder), `fight.js` (surge reading: stamina drain in
+SAFE, snap on mash, slip on slack), `scenes.js` (cover, fight,
+journal, counter), `game.js` (cast/bite/hook/cure/serve state
+machine, input, loop), `audio.js` (synth).
 
 ---
 

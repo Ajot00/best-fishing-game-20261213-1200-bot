@@ -1,66 +1,74 @@
-// TETHERLINE data: 16 cloud-sea species, 4 altitudes, 8 contracts,
-// 4 upgrade tracks x 3 levels. Every count in the title lives here.
-export const ALTITUDES = [
-  { id: 0, name: 'LOW MIST', depth: '900 m', sky: ['#f7c98b', '#f2e3c2', '#bfe0dd'], sea: ['#2e8b9a', '#155e73'], foam: '#eafaf4' },
-  { id: 1, name: 'TRADE WINDS', depth: '1,400 m', sky: ['#a8d8ea', '#dff3f2', '#fdf0d0'], sea: ['#1f7fa8', '#0f4d73'], foam: '#e8f8ff' },
-  { id: 2, name: 'STORM SHELF', depth: '1,900 m', sky: ['#7d8fb0', '#c3cbd9', '#e8ddc8'], sea: ['#256b8a', '#123c5c'], foam: '#dfeef5' },
-  { id: 3, name: 'HIGH BLUE', depth: '2,600 m', sky: ['#5b7fc4', '#a9c6e8', '#f6e7c8'], sea: ['#1b5f9e', '#0b3566'], foam: '#e6f2ff' },
+// PICKLELINE data — every count here is shown on a screenshot.
+// 36 species (6 per water x 6 waters), 12 cures, 24 orders.
+const WATERS = [
+  { name: "PIER BASIN", tint: "#1f7fa8", deep: "#14506e" },
+  { name: "KELP SHALLOWS", tint: "#1e8a6e", deep: "#12594a" },
+  { name: "RIVER MOUTH", tint: "#2a7f9e", deep: "#1a5468" },
+  { name: "REEF DROP", tint: "#2563a8", deep: "#173f6e" },
+  { name: "BRINE FLATS", tint: "#3a8fa0", deep: "#245e6a" },
+  { name: "OPEN SWELL", tint: "#1c5f8a", deep: "#123e5c" },
 ];
-// surge: steady | darting | thrashing | diving. kg range, coin value base.
-export const SPECIES = [
-  { name: 'Mist Minnow', alt: 0, kg: [0.4, 1.2], coins: 6, surge: 'darting', body: '#9fd8d2', belly: '#eefaf2', fin: '#4fa8a0', spots: '#ffffff', shape: 'minnow' },
-  { name: 'Foam Darter', alt: 0, kg: [1.0, 2.6], coins: 11, surge: 'darting', body: '#6fc3d8', belly: '#e8f7f5', fin: '#2e7f9e', spots: '#dff6ff', shape: 'darter' },
-  { name: 'Puffball Puffer', alt: 0, kg: [1.8, 3.8], coins: 14, surge: 'steady', body: '#f2c879', belly: '#fdf0d0', fin: '#d89a4a', spots: '#b97a35', shape: 'puffer' },
-  { name: 'Lowcloud Ray', alt: 0, kg: [6, 14], coins: 26, surge: 'diving', body: '#7fa8c9', belly: '#e6f0f7', fin: '#4a7196', spots: '#cfe4f2', shape: 'ray' },
-  { name: 'Tradewind Tuna', alt: 1, kg: [4, 9], coins: 22, surge: 'steady', body: '#3e7fb8', belly: '#dceef7', fin: '#f2b04a', spots: '#ffffff', shape: 'tuna' },
-  { name: 'Sailfin Glider', alt: 1, kg: [3, 7], coins: 24, surge: 'darting', body: '#8a6fc9', belly: '#efe8fa', fin: '#e86a9e', spots: '#ffd9ec', shape: 'sailfin' },
-  { name: 'Brass Koi', alt: 1, kg: [2.5, 5.5], coins: 28, surge: 'thrashing', body: '#e8a13c', belly: '#fdeec9', fin: '#c46a1e', spots: '#fff3d6', shape: 'koi' },
-  { name: 'Cumulus Whale', alt: 1, kg: [28, 48], coins: 38, surge: 'steady', body: '#4a90b8', belly: '#eaf6fa', fin: '#2b6285', spots: '#bfe6f2', shape: 'whale' },
-  { name: 'Storm Eel', alt: 2, kg: [5, 11], coins: 34, surge: 'thrashing', body: '#4a5a7a', belly: '#c9d4e6', fin: '#f2d24a', spots: '#ffe98a', shape: 'eel' },
-  { name: 'Hailback Turtlefish', alt: 2, kg: [12, 24], coins: 40, surge: 'diving', body: '#5a8a6a', belly: '#e2f0dd', fin: '#38604a', spots: '#d6ecd0', shape: 'turtle' },
-  { name: 'Thunder Mackerel', alt: 2, kg: [3.5, 8], coins: 36, surge: 'darting', body: '#6a7fc9', belly: '#e6ebfa', fin: '#f2d24a', spots: '#ffffff', shape: 'tuna' },
-  { name: 'Shelf Leviathan', alt: 2, kg: [40, 70], coins: 62, surge: 'thrashing', body: '#3c5a8a', belly: '#dbe8f5', fin: '#e86a5a', spots: '#a9c6e8', shape: 'whale' },
-  { name: 'Aurora Ribbonfish', alt: 3, kg: [2, 5], coins: 48, surge: 'darting', body: '#5ad2b0', belly: '#e2faf2', fin: '#e86ac9', spots: '#c9ffe8', shape: 'eel' },
-  { name: 'Starlight Angler', alt: 3, kg: [4, 9], coins: 54, surge: 'diving', body: '#3a3a6e', belly: '#b9b9e0', fin: '#8a8ae0', spots: '#ffe98a', shape: 'angler' },
-  { name: 'High Blue Marlin', alt: 3, kg: [18, 36], coins: 66, surge: 'thrashing', body: '#2b6ac9', belly: '#dcecfb', fin: '#f2b04a', spots: '#ffffff', shape: 'marlin' },
-  { name: 'Skywhale Matriarch', alt: 3, kg: [60, 95], coins: 95, surge: 'steady', body: '#7a6ac9', belly: '#f0ebfa', fin: '#4a3a8a', spots: '#ffd9f2', shape: 'whale' },
+// [name, kg, coins, hue, shape]
+// shape: 0 round 1 long 2 flat 3 spiky 4 eel 5 ray 6 puffer 7 billfish 8 whiskered
+const SPECIES_RAW = [
+  ["Glass Minnow",0.4,6,190,1],["Pier Perch",1.2,11,35,0],["Bucket Bream",2.1,16,45,2],["Copper Sprat",0.7,8,20,1],["Slate Mullet",2.8,19,210,1],["Harbour Sole",1.6,14,40,2],
+  ["Kelp Ribbonfish",3.4,24,140,4],["Emerald Wrasse",1.9,21,150,0],["Moss Grouper",6.2,34,110,0],["Pale Eel",2.4,22,90,4],["Thorn Skate",4.8,31,160,5],["Jade Puffer",1.1,26,120,6],
+  ["River Carp",5.5,28,40,0],["Silver Dace",0.9,9,200,1],["Amber Catfish",7.8,39,30,8],["Reed Pike",4.2,30,100,1],["Stone Loach",0.6,10,60,8],["Rain Trout",2.6,25,280,0],
+  ["Reef Snapper",4.6,36,0,0],["Coral Trout",3.8,38,350,0],["Violet Anthias",0.5,18,275,2],["Spiny Lionfish",1.8,44,15,3],["Blue Trevally",6.9,47,215,0],["Golden Hind",3.1,52,48,0],
+  ["Brine Herring",1.0,12,195,1],["Salt Flat Ray",8.4,49,180,5],["White Seabass",5.9,45,220,0],["Pickle Goby",0.8,20,95,6],["Mirror Sardine",0.7,13,205,1],["Ochre Flounder",2.9,27,38,2],
+  ["Swell Tuna",18.4,96,225,0],["Storm Mackerel",4.4,41,200,1],["Abyss Cod",9.6,63,240,8],["Scarlet Opah",11.2,88,5,2],["King Mackerel",12.7,79,190,1],["Emperor Marlin",16.8,120,255,7],
 ];
-export const CONTRACTS = [
-  { text: 'Land 3 fish before the mist lifts', need: 3, kind: 'catches', reward: 20 },
-  { text: 'Land a Cumulus Whale', need: 1, kind: 'species', species: 'Cumulus Whale', reward: 30 },
-  { text: 'Earn 150 coins of day value', need: 150, kind: 'value', reward: 25 },
-  { text: 'Land a fish over 30 kg', need: 30, kind: 'bestkg', reward: 35 },
-  { text: 'See 9 of 16 species', need: 9, kind: 'seen', reward: 30 },
-  { text: 'Land 2 fish at STORM SHELF', need: 2, kind: 'alt', alt: 2, reward: 45 },
-  { text: 'Land a High Blue Marlin', need: 1, kind: 'species', species: 'High Blue Marlin', reward: 60 },
-  { text: 'Land the Skywhale Matriarch', need: 1, kind: 'species', species: 'Skywhale Matriarch', reward: 120 },
+const SPECIES = SPECIES_RAW.map((s, i) => ({
+  id: i, name: s[0], kg: s[1], coins: s[2], hue: s[3], shape: s[4],
+  water: Math.floor(i / 6), seen: i < 28 || i === 30,
+}));
+const CURES = ["MISO","YUZU","SMOKE","BRINE","VINEGAR","CHILI","GINGER","SHISO","SALT","SUGAR","PEPPER","CITRUS"]
+  .map((name, i) => ({ name, minutes: 2 + (i % 5), bonus: 4 + i * 2, hue: [35,55,20,190,80,0,45,130,210,320,260,60][i] }));
+const ORDERS = Array.from({ length: 24 }, (_, i) => {
+  const sp = SPECIES[(i * 7 + 3) % 36], cure = CURES[i % 12];
+  return { n: i + 1, species: sp.name, cure: cure.name, pay: sp.coins + cure.bonus, done: i < 17 };
+});
+// Order #18 is the cover decision, identical on cover and counter:
+// MISO Swell Tuna pays 96 + 4 = 100 now; aging the jar adds up to
+// +24 more (124) but the order expires — serve now or age longer.
+ORDERS[17] = { n: 18, species: "Swell Tuna", cure: "MISO", pay: 100, done: false };
+const AGING = { maxBonus: 24, perSecond: 2, expirySeconds: 20, coverAge: "2:00", coverExpiry: "3:00" };
+// Reconciled day ledger, identical on cover, journal and counter.
+const LEDGER = { dayValue: 246, spent: 62, coins: 184, catches: 7, bestKg: 18.4, seen: 29, ordersDone: 17 };
+// Spots that matter: depth + current + resident prize per water.
+// Deeper + stronger current = heavier fish, harder surges.
+const SPOTS = [
+  { depth:"4 m",  current:"CALM →",   prize:"Harbour Sole",   surge:"STEADY" },
+  { depth:"9 m",  current:"KELP ≋",   prize:"Moss Grouper",   surge:"DART" },
+  { depth:"6 m",  current:"FLOW →→",  prize:"Amber Catfish",  surge:"THRASH" },
+  { depth:"22 m", current:"DROP ↓",   prize:"Golden Hind",    surge:"DIVE" },
+  { depth:"3 m",  current:"BRINE ≋",  prize:"Salt Flat Ray",  surge:"DART" },
+  { depth:"38 m", current:"SURGE ←←", prize:"Emperor Marlin", surge:"SURGE" },
 ];
-export const UPGRADES = [
-  { id: 'harpoon', name: 'HARPOON', levels: [
-    { cost: 28, note: 'Barbed tip: wider hit ring on the fish' },
-    { cost: 55, note: 'Twin barbs: fish tire 20% faster' },
-    { cost: 95, note: 'Sky-iron tip: harpoon flies 30% faster' } ] },
-  { id: 'winch', name: 'WINCH', levels: [
-    { cost: 30, note: 'Geared drum: wider green tension band' },
-    { cost: 60, note: 'Counterweight: winch pulls 20% harder' },
-    { cost: 100, note: 'Steam assist: stamina drains in amber too' } ] },
-  { id: 'tether', name: 'TETHER', levels: [
-    { cost: 26, note: 'Braided line: holds 2s longer in the red' },
-    { cost: 52, note: 'Elastic core: surges spike 25% softer' },
-    { cost: 90, note: 'Anchor weave: slack slips half as fast' } ] },
-  { id: 'lure', name: 'LURE LANTERN', levels: [
-    { cost: 24, note: 'Warm glow: rare fish surface more often' },
-    { cost: 50, note: 'Twin lanterns: shadows show species size' },
-    { cost: 85, note: 'Aurora lens: matriarchs answer the light' } ] },
+// Gear that changes the cast — and reconciles the ledger:
+// rod 24 + reel 18 + line 12 + bait 8 = 62 = LEDGER.spent.
+const GEAR = [
+  { name:"ROD Lv2",  item:"Carbon Pier Rod", cost:24, effect:"+18% safe" },
+  { name:"REEL Lv2", item:"Brass Drag Reel", cost:18, effect:"+30% drain" },
+  { name:"LINE Lv3", item:"Pickle-Braid 40lb", cost:12, effect:"snap @100%" },
+  { name:"BAIT",     item:"Yuzu Crumb ×12",  cost:8,  effect:"+25% rare" },
 ];
-// The screenshot day: 7 catches, values sum to 212, 28 spent, 184 coins.
-export const DEMO_LOG = [
-  { species: 'Foam Darter', kg: 2.1, coins: 18, alt: 'LOW MIST' },
-  { species: 'Tradewind Tuna', kg: 6.4, coins: 24, alt: 'TRADE WINDS' },
-  { species: 'Brass Koi', kg: 4.8, coins: 31, alt: 'TRADE WINDS' },
-  { species: 'Lowcloud Ray', kg: 11.2, coins: 27, alt: 'LOW MIST' },
-  { species: 'Sailfin Glider', kg: 5.6, coins: 42, alt: 'TRADE WINDS' },
-  { species: 'Tradewind Tuna', kg: 8.9, coins: 32, alt: 'TRADE WINDS' },
-  { species: 'Cumulus Whale', kg: 42.5, coins: 38, alt: 'TRADE WINDS' },
+// Tide clock: times that matter. DUSK is the cover moment —
+// swell species rise, cure counter opens for the evening orders.
+const TIDES = [
+  { name:"DAWN", note:"minnows rise", sky:0 },
+  { name:"DUSK", note:"swell fish rise · counter open", sky:1 },
+  { name:"NIGHT", note:"eels + rays only", sky:2 },
 ];
-export const DEMO = { catches: 7, dayValue: 212, spent: 28, coins: 184, bestKg: 42.5, seen: 9, contractsDone: 5 };
+const TIDE_NOW = { phase:1, minutesLeft:12 };
+// Fight reading: every fish surges in a telegraphed pattern.
+// The cue tells you the answer — RELEASE, HOLD or EASE —
+// mashing through a SURGE snaps the line.
+const SURGES = {
+  STEADY:{ cue:"STEADY →", answer:"HOLD",    rate:1.0, color:"#3ecf6e" },
+  DART:  { cue:"DART ≋",   answer:"EASE",    rate:1.5, color:"#ffd23e" },
+  THRASH:{ cue:"THRASH ✕", answer:"EASE",    rate:1.8, color:"#ff9a3e" },
+  DIVE:  { cue:"DIVE ↓",   answer:"RELEASE", rate:2.1, color:"#e8452c" },
+  SURGE: { cue:"SURGE ←",  answer:"RELEASE!",rate:2.6, color:"#e8452c" },
+};
+function rarity(coins){ return coins>=80?5:coins>=45?4:coins>=28?3:coins>=16?2:1; }

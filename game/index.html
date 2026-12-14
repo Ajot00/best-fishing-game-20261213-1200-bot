@@ -3,60 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TETHERLINE — Harpoon the Cloud-Whales</title>
-<meta name="description" content="Harpoon cloud-whales from an airship deck over the cloud-sea. 16 species, 4 altitudes, 8 contracts.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='10' fill='%23e87a52'/%3E%3Cpath d='M4 24 Q16 17 28 24 L25 29 L7 29Z' fill='%231f7fa8'/%3E%3C/svg%3E">
+<title>PICKLELINE — CAST the line, CURE the catch, SERVE the counter</title>
+<meta name="description" content="Fishing with a cure counter: 36 species, 6 waters, 12 cures, 24 orders.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231f7fa8'/%3E%3Cpath d='M6 16 Q16 7 26 16 Q16 25 6 16Z' fill='%23ffd97a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="stage">
   <canvas id="scene" width="1280" height="720"></canvas>
-
-  <header id="hud">
-    <div class="hud-brand">TETHERLINE</div>
-    <div class="hud-cell" id="hud-alt">TRADE WINDS · 1,400 m</div>
-    <div class="hud-cell">CATCHES <b id="hud-catches">0</b></div>
-    <div class="hud-cell">COINS <b id="hud-coins">0</b></div>
-    <div class="hud-cell">BEST <b id="hud-best">0.0 kg</b></div>
-    <div class="hud-cell">SEEN <b id="hud-seen">0/16</b></div>
-    <div class="hud-btns">
-      <button id="btn-log" title="Catch log (J)">LOG</button>
-      <button id="btn-shop" title="Outfitter shop (B)">SHOP</button>
-      <button id="btn-mute" title="Sound on/off (M)">SOUND</button>
-    </div>
-  </header>
-
-  <div id="verb-plate"><b>HARPOON</b> <span>→</span> <b>TETHER</b> <span>→</span> <b>WINCH</b></div>
   <div id="prompt"></div>
-  <div id="toast"></div>
-  <div id="fish-chip"></div>
-  <div id="cue-chip"></div>
-
-  <div id="charge-wrap" class="hidden">
-    <div id="charge-label">HARPOON POWER · RELEASE IN THE GOLD</div>
-    <div id="charge-bar"><div id="charge-gold"></div><div id="charge-fill"></div></div>
-  </div>
-
-  <div id="tension-wrap" class="hidden">
-    <div id="tension-label">TETHER TENSION · HOLD TO WINCH, RELEASE TO EASE</div>
-    <div id="tension-bar">
-      <div class="tz tz-slack"></div><div class="tz tz-green"></div>
-      <div class="tz tz-amber"></div><div class="tz tz-red"></div>
-      <div id="tension-needle"></div>
-    </div>
-    <div id="stamina-row"><span>FISH STAMINA</span><div id="stamina-bar"><div id="stamina-fill"></div></div></div>
-  </div>
-
-  <aside id="panel" class="hidden"></aside>
-
-  <div id="help">
-    <b>HOW TO FISH THE CLOUD-SEA</b>
-    <p>Aim with the mouse at a fish shadow. <b>Hold</b> click or SPACE to charge the harpoon, <b>release in the gold</b> to strike true.</p>
-    <p>Once tethered: <b>hold</b> to winch, <b>release</b> to ease. Stamina only drains in the <span class="grn">green band</span>. Red snaps the tether, slack slips the barb. Surges are telegraphed — ease before they land.</p>
-    <p>Keys <b>1–4</b> change altitude · <b>J</b> log · <b>B</b> shop · <b>P</b> pause · <b>M</b> mute · <b>H</b> help</p>
-    <button id="btn-start">START THE SHIFT</button>
-  </div>
+  <div id="help">Click / SPACE cast &amp; hook · HOLD reel · 1–6 waters · T tide · J journal · B counter · S serve · ESC cover</div>
 </div>
-<script type="module" src="js/game.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/fight.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/game.js"></script>
 </body>
 </html>

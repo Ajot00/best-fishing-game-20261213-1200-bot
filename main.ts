@@ -1,4 +1,4 @@
-// TETHERLINE entry program. The game itself is static files under game/;
+// PICKLELINE entry program. The game itself is static files under game/;
 // this copies game/ and screenshots/ to the output directory and writes
 // the dossier the scorer recomputes from them. Input/output locations
 // honour the MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR stand-ins.
@@ -23,4 +23,4 @@ writeFileSync(join(out, 'dossier.json'), buildDossier(out, {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 }));
-console.log('TETHERLINE dossier written to', join(out, 'dossier.json'));
+console.log('PICKLELINE dossier written to', join(out, 'dossier.json'));
